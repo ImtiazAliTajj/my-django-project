@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Number Predictor | Tajj Creatives</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo"><strong>Tajj Creatives</strong></div>
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}" class="active">Home</a></li>
+      <li><a href="{% url 'about' %}">About</a></li>
+      <li><a href="#download">Download Project</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="home-section">
+    <div class="card glass">
+      <h1>㊈ AI Number Predictor</h1>
+      <p class="subtitle">Enter any number and see what AI predicts!</p>
+
+      <form id="predict-form" method="post">
+        {% csrf_token %}
+        <input id="num-input" type="number" name="num" placeholder="Enter a number..." step="any" required>
+        <button type="submit">Predict</button>
+      </form>
+
+      <div id="result" class="result">
+        {% if result %}
+          Predicted Value: {{ result }}
+        {% else %}
+          &nbsp;
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD SECTION BELOW HOME -->
+  <section id="download" class="download-section">
+    <h2>Download AI Number Predictor Project</h2>
+    <button id="download-btn" class="download-btn">
+      <i class="fas fa-download"></i> Download Now
+    </button>
+  </section>
+
+  <!-- MODAL -->
+  <div id="download-modal" class="modal">
+    <div class="modal-content glass">
+      <span class="close">&times;</span>
+      <h3>Enter Your Details</h3>
+      <form id="download-form">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <button type="submit">Download</button>
+      </form>
+
+      <div id="download-status" style="display:none; margin-top:10px; font-weight:bold; color:#ffd700;">
+        Downloading...
+      </div>
+
+      <div id="progress-container" style="display:none; width: 100%; background: rgba(255,255,255,0.2); border-radius: 10px; margin-top: 10px;">
+        <div id="progress-bar" style="width: 0%; height: 12px; background: #ffd700; border-radius: 10px;"></div>
+      </div>
+
+      <div id="thank-you-msg" style="display:none;">Thank you for downloading! 🎉</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 Tajj Creatives | LinkedIn: <a href="https://pk.linkedin.com/in/imtiazalitajj" target="_blank">imtiazalitajj</a></p>
+    </div>
+  </footer>
+
+  <!-- Pass URLs to JS -->
+  <script>
+    const REGISTER_DOWNLOAD_URL = "{% url 'register_download' %}";
+    const DOWNLOAD_PROJECT_URL = "{% url 'download_project' %}";
+  </script>
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Tajj Creatives</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo"><strong>Tajj Creatives</strong></div>
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'about' %}" class="active">About</a></li>
+      <!-- Safe placeholder link since Download page does not exist -->
+      <li><a href="#download">Download Project</a></li>
+    </ul>
+  </nav>
+
+  <!-- ABOUT PAGE -->
+  <section class="about-section">
+    <h2>About <span>Tajj Creative</span></h2>
+    <p>
+      <strong>Tajj Creative</strong> is a tech awareness and innovation platform dedicated to empowering individuals through practical AI, ML, and digital projects. Since 2018, we have inspired creators worldwide by providing hands-on tutorials, project guides, and innovative tech resources.
+    </p>
+    <p>
+      Our mission is to equip the next generation with the skills, knowledge, and creativity to thrive in the digital world. By combining education, innovation, and community, we foster curiosity and digital excellence, helping aspiring creators turn ideas into impactful solutions.
+    </p>
+    <p>We specialize in:</p>
+    <ul>
+      <li><strong>AI & Machine Learning Projects</strong> – Real-world applications and learning resources</li>
+      <li><strong>Tech Tutorials</strong> – Step-by-step guides for developers and students</li>
+      <li><strong>Digital Products & Tools</strong> – Empowering creators with ready-to-use resources</li>
+      <li><strong>Community & Mentorship</strong> – Supporting learners and innovators globally</li>
+    </ul>
+    <p>
+      🌍 Join us and explore the future of technology with <strong>Tajj Creative</strong>!
+    </p>
+
+    <!-- NEW PROJECT DESCRIPTION -->
+    <h3 style="color:yello">About the Project</h3>
+    <p>
+      The <strong>AI Number Predictor</strong> is an interactive project designed to demonstrate the power of artificial intelligence in making predictions based on user input. Users can enter any number, and the AI predicts the next possible number using simple yet effective machine learning logic. This project is ideal for learners who want hands-on experience in AI, Python programming, and predictive modeling.
+    </p>
+    <p>
+      This project reflects our commitment to providing practical, accessible, and engaging tools for budding tech enthusiasts.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 Tajj Creatives | LinkedIn: <a href="https://pk.linkedin.com/in/imtiazalitajj" target="_blank">imtiazalitajj</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
